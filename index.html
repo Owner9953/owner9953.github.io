@@ -130,17 +130,29 @@
         </nav>
 
         <div class="nav-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Switch to light theme"
-            data-theme-toggle
-          >
-            <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" stroke="none" />
-            </svg>
-          </button>
+          <div class="theme-menu" data-theme-menu>
+            <button
+              class="theme-toggle"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Choose theme"
+              data-theme-toggle
+            >
+              <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+            <ul class="theme-menu-list" role="listbox" aria-label="Choose theme" hidden>
+              <li><button type="button" role="option" data-theme-value="dark">Dark</button></li>
+              <li><button type="button" role="option" data-theme-value="light">Light</button></li>
+              <li><button type="button" role="option" data-theme-value="midnight">Midnight</button></li>
+              <li><button type="button" role="option" data-theme-value="cyber">Cyber</button></li>
+              <li><button type="button" role="option" data-theme-value="forest">Forest</button></li>
+              <li><button type="button" role="option" data-theme-value="sunset">Sunset</button></li>
+            </ul>
+          </div>
 
           <a
             class="btn btn-primary nav-cta"

@@ -10,7 +10,7 @@
   ).matches;
 
   /* --------------------------------------------------------
-     Theme toggle (cycle through available themes)
+     Theme menu (choose one of six themes by name)
      -------------------------------------------------------- */
   var THEMES = ["dark", "light", "midnight", "cyber", "forest", "sunset"];
   var THEME_LABELS = {
@@ -21,7 +21,13 @@
     forest: "Forest",
     sunset: "Sunset",
   };
+  var themeMenu = document.querySelector("[data-theme-menu]");
   var themeToggle = document.querySelector("[data-theme-toggle]");
+  var themeOptions = themeMenu
+    ? Array.prototype.slice.call(
+        themeMenu.querySelectorAll("[data-theme-value]")
+      )
+    : [];
 
   function normalizeTheme(theme) {
     return THEMES.indexOf(theme) >= 0 ? theme : "dark";
@@ -30,32 +36,106 @@
   function applyTheme(theme) {
     theme = normalizeTheme(theme);
     document.documentElement.setAttribute("data-theme", theme);
+    themeOptions.forEach(function (btn) {
+      var val = btn.getAttribute("data-theme-value");
+      var selected = val === theme;
+      btn.setAttribute("aria-selected", String(selected));
+      btn.classList.toggle("is-active", selected);
+    });
     if (themeToggle) {
-      var idx = THEMES.indexOf(theme);
-      var next = THEMES[(idx + 1) % THEMES.length];
+      themeToggle.setAttribute("title", THEME_LABELS[theme]);
       themeToggle.setAttribute(
         "aria-label",
-        "Switch to " + THEME_LABELS[next] + " theme"
+        "Theme: " + THEME_LABELS[theme] + ". Open theme menu"
       );
-      themeToggle.setAttribute("title", THEME_LABELS[theme]);
     }
   }
 
-  if (themeToggle) {
+  function setMenuOpen(open) {
+    if (!themeToggle || !themeMenu) return;
+    themeToggle.setAttribute("aria-expanded", String(open));
+    var list = themeMenu.querySelector(".theme-menu-list");
+    if (list) list.hidden = !open;
+    if (open) {
+      var selected =
+        themeOptions.filter(function (btn) {
+          return btn.getAttribute("aria-selected") === "true";
+        })[0] || themeOptions[0];
+      if (selected) selected.focus();
+    }
+  }
+
+  function selectTheme(theme) {
+    applyTheme(theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {}
+    setMenuOpen(false);
+    if (themeToggle) themeToggle.focus();
+  }
+
+  if (themeToggle && themeMenu) {
     themeToggle.addEventListener("click", function () {
-      var current = normalizeTheme(
-        document.documentElement.getAttribute("data-theme")
-      );
-      var idx = THEMES.indexOf(current);
-      var next = THEMES[(idx + 1) % THEMES.length];
-      applyTheme(next);
-      try {
-        localStorage.setItem("theme", next);
-      } catch (e) {}
+      var open = themeToggle.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!open);
+    });
+
+    themeOptions.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectTheme(btn.getAttribute("data-theme-value"));
+      });
+    });
+
+    var list = themeMenu.querySelector(".theme-menu-list");
+    if (list) {
+      list.addEventListener("keydown", function (event) {
+        var current = document.activeElement;
+        var idx = themeOptions.indexOf(current);
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          var next = themeOptions[(idx + 1) % themeOptions.length];
+          if (next) next.focus();
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          var prev =
+            themeOptions[
+              (idx - 1 + themeOptions.length) % themeOptions.length
+            ];
+          if (prev) prev.focus();
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (current && current.getAttribute("data-theme-value")) {
+            selectTheme(current.getAttribute("data-theme-value"));
+          }
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          setMenuOpen(false);
+          if (themeToggle) themeToggle.focus();
+        }
+      });
+    }
+
+    themeToggle.addEventListener("keydown", function (event) {
+      if (
+        event.key === "ArrowDown" ||
+        event.key === "Enter" ||
+        event.key === " "
+      ) {
+        event.preventDefault();
+        setMenuOpen(true);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!themeMenu.contains(event.target)) setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setMenuOpen(false);
     });
   }
 
-  /* Sync toggle label with the theme set by the inline head script. */
+  /* Sync menu label with the theme set by the inline head script. */
   applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
 
   /* --------------------------------------------------------

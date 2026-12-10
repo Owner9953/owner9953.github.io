@@ -73,9 +73,19 @@
           <img src="/assets/img/logo.webp" alt="" width="38" height="38" />
           <span>Owner9953 <small>Gamer &amp; techie</small></span>
         </a>
-        <button class="theme-toggle" type="button" aria-label="Switch theme" data-theme-toggle style="margin-right:10px">
-          <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:20px;height:20px"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" stroke="none" /></svg>
-        </button>
+        <div class="theme-menu" data-theme-menu style="margin-right:10px">
+          <button class="theme-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose theme" data-theme-toggle>
+            <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:20px;height:20px"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" stroke="none" /></svg>
+          </button>
+          <ul class="theme-menu-list" role="listbox" aria-label="Choose theme" hidden>
+            <li><button type="button" role="option" data-theme-value="dark">Dark</button></li>
+            <li><button type="button" role="option" data-theme-value="light">Light</button></li>
+            <li><button type="button" role="option" data-theme-value="midnight">Midnight</button></li>
+            <li><button type="button" role="option" data-theme-value="cyber">Cyber</button></li>
+            <li><button type="button" role="option" data-theme-value="forest">Forest</button></li>
+            <li><button type="button" role="option" data-theme-value="sunset">Sunset</button></li>
+          </ul>
+        </div>
         <a class="btn btn-ghost" href="/">Back to site</a>
       </div>
     </header>
@@ -141,21 +151,67 @@
       (function () {
         var THEMES = ["dark", "light", "midnight", "cyber", "forest", "sunset"];
         var LABELS = { dark: "Dark", light: "Light", midnight: "Midnight", cyber: "Cyber", forest: "Forest", sunset: "Sunset" };
+        var menu = document.querySelector("[data-theme-menu]");
         var btn = document.querySelector("[data-theme-toggle]");
-        if (!btn) return;
+        var options = menu ? Array.prototype.slice.call(menu.querySelectorAll("[data-theme-value]")) : [];
+        if (!btn || !menu) return;
         function norm(t) { return THEMES.indexOf(t) >= 0 ? t : "dark"; }
         function apply(t) {
           t = norm(t);
           document.documentElement.setAttribute("data-theme", t);
-          var next = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
-          btn.setAttribute("aria-label", "Switch to " + LABELS[next] + " theme");
+          options.forEach(function (b) {
+            var v = b.getAttribute("data-theme-value");
+            var sel = v === t;
+            b.setAttribute("aria-selected", String(sel));
+            b.classList.toggle("is-active", sel);
+          });
+          btn.setAttribute("title", LABELS[t]);
+          btn.setAttribute("aria-label", "Theme: " + LABELS[t] + ". Open theme menu");
+        }
+        function setOpen(open) {
+          btn.setAttribute("aria-expanded", String(open));
+          var list = menu.querySelector(".theme-menu-list");
+          if (list) list.hidden = !open;
+          if (open) {
+            var sel = options.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || options[0];
+            if (sel) sel.focus();
+          }
+        }
+        function select(t) {
+          apply(t);
+          try { localStorage.setItem("theme", t); } catch (e) {}
+          setOpen(false);
+          btn.focus();
         }
         apply(document.documentElement.getAttribute("data-theme"));
         btn.addEventListener("click", function () {
-          var cur = norm(document.documentElement.getAttribute("data-theme"));
-          var next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-          apply(next);
-          try { localStorage.setItem("theme", next); } catch (e) {}
+          var open = btn.getAttribute("aria-expanded") === "true";
+          setOpen(!open);
+        });
+        options.forEach(function (b) {
+          b.addEventListener("click", function () {
+            select(b.getAttribute("data-theme-value"));
+          });
+        });
+        var list = menu.querySelector(".theme-menu-list");
+        if (list) {
+          list.addEventListener("keydown", function (e) {
+            var cur = document.activeElement;
+            var idx = options.indexOf(cur);
+            if (e.key === "ArrowDown") { e.preventDefault(); var n = options[(idx + 1) % options.length]; if (n) n.focus(); }
+            else if (e.key === "ArrowUp") { e.preventDefault(); var p = options[(idx - 1 + options.length) % options.length]; if (p) p.focus(); }
+            else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (cur && cur.getAttribute("data-theme-value")) select(cur.getAttribute("data-theme-value")); }
+            else if (e.key === "Escape") { e.preventDefault(); setOpen(false); btn.focus(); }
+          });
+        }
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(true); }
+        });
+        document.addEventListener("click", function (e) {
+          if (!menu.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") setOpen(false);
         });
       })();
     </script>
