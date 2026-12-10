@@ -586,8 +586,8 @@ p {
 .avatar-frame img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
   border-radius: 18px;
   animation: float 7s ease-in-out infinite;
 }
@@ -767,6 +767,8 @@ p {
 }
 
 .about-visual img {
+  width: 100%;
+  height: auto;
   border-radius: 16px;
   background: transparent;
 }
@@ -1341,7 +1343,8 @@ body.lightbox-open {
 }
 
 .community .avatar-small {
-  width: 120px;
+  width: 180px;
+  height: auto;
   margin: 0 auto 22px;
   border-radius: 28px;
   background: transparent;
