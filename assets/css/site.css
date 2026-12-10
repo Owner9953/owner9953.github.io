@@ -975,12 +975,28 @@ p {
   overflow: hidden;
 }
 
+.shot-media img,
+.shot-slot {
+  grid-area: 1 / 1;
+}
+
 .shot-media img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
   transition: transform 0.55s var(--ease), filter 0.55s var(--ease);
+}
+
+.shot-media img.is-missing {
+  display: none;
+}
+
+.shot-media.is-loaded .shot-slot {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .shot:hover .shot-media img {
@@ -1005,6 +1021,7 @@ p {
     rgba(var(--surface-rgb), 0.025);
   color: var(--muted);
   text-align: center;
+  transition: opacity 0.3s var(--ease), visibility 0.3s;
 }
 
 .shot-slot span {

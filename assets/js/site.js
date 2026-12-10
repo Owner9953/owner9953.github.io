@@ -498,6 +498,34 @@
   });
 
   /* --------------------------------------------------------
+     Gallery image slots (hide placeholder when a file loads)
+     -------------------------------------------------------- */
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".shot-media img"),
+    function (img) {
+      var media = img.closest(".shot-media");
+
+      function showImage() {
+        img.classList.remove("is-missing");
+        if (media) media.classList.add("is-loaded");
+      }
+
+      function showSlot() {
+        img.classList.add("is-missing");
+        if (media) media.classList.remove("is-loaded");
+      }
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) showImage();
+        else showSlot();
+      }
+
+      img.addEventListener("load", showImage);
+      img.addEventListener("error", showSlot);
+    }
+  );
+
+  /* --------------------------------------------------------
      Footer year
      -------------------------------------------------------- */
   var yearEl = document.getElementById("year");
