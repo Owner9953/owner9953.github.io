@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline — Owner9953</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t) {
+            t = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <style>
+      .offline {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 40px 22px;
+      }
+      .offline h1 {
+        font-family: var(--font-display, "Syne", sans-serif);
+        font-size: clamp(3rem, 8vw, 6rem);
+        line-height: 1;
+        margin: 0 0 12px;
+      }
+      .offline p {
+        color: var(--muted);
+        max-width: 460px;
+        margin: 0 auto 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="offline">
+      <div>
+        <h1>Offline</h1>
+        <p>
+          You are offline. The page will load again when your connection
+          returns.
+        </p>
+        <a class="btn btn-primary" href="/">Back to home</a>
+      </div>
+    </main>
+    <script data-goatcounter="https://owner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  </body>
+</html>

@@ -62,6 +62,11 @@
       name="twitter:image"
       content="https://owner9953.zone.id/assets/img/hero_img_1.png"
     />
+    <meta name="twitter:image:alt" content="Owner9953 Minecraft avatar" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image:width" content="642" />
+    <meta property="og:image:height" content="629" />
+    <meta property="og:image:type" content="image/png" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -974,6 +979,15 @@
     </button>
 
     <script src="assets/js/site.js" defer></script>
+
+    <!-- Offline support -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {});
+        });
+      }
+    </script>
 
     <!-- Privacy-friendly analytics (GoatCounter). Site code: owner. -->
     <script data-goatcounter="https://owner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
