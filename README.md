@@ -18,6 +18,8 @@ _Last updated: 10 December 2026_
 ![Owner9953 hero render](assets/img/hero-victory.png)
 
 > 📌 **README rule:** This file is updated in the same commit as every site change. If something changes, the notes below change too. See the [changelog](#-changelog) for the latest updates.
+>
+> 🤖 **Agent rule:** Coding agents follow [AGENTS.md](AGENTS.md). It says: update this README and the changelog with every change, and bump the cache in `sw.js` when core files change.
 
 ---
 
@@ -207,6 +209,7 @@ The site is:
 ├── sitemap.xml                 # Main, privacy, and terms pages
 ├── site.webmanifest            # PWA name, colours, and icons
 ├── sw.js                       # Offline cache
+├── AGENTS.md                   # Rules for coding agents
 └── README.md                   # You are here
 ```
 
@@ -510,6 +513,13 @@ It uses modern features such as CSS custom properties, `IntersectionObserver`, `
 
 ## 🗓️ Changelog
 
+### 10 December 2026 — Rules for coding agents
+
+- 🤖 Added `AGENTS.md` with short project rules for future coding agents.
+- 📌 The rules require an update to this README and the changelog with every change.
+- 🔁 The rules also cover the service worker cache bump and the final checks.
+- 🔗 Linked the rules file from this README and the project structure.
+
 ### 10 December 2026 — README and cache refresh
 
 - 📝 Rewrote this README with a full guide, image map, checklists, and troubleshooting.
@@ -567,6 +577,7 @@ Use this list for every change:
 - [ ] Edit the HTML, CSS, or JavaScript.
 - [ ] Check the page on desktop and mobile.
 - [ ] Check the browser console for errors.
+- [ ] Follow [AGENTS.md](AGENTS.md).
 - [ ] Bump `CACHE` in `sw.js` if core files changed.
 - [ ] Update the image map or feature notes in this README.
 - [ ] Add a line to the changelog with the date.
