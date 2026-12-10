@@ -1343,20 +1343,19 @@ body.lightbox-open {
 }
 
 .community .avatar-small {
-  width: 240px;
+  width: 200px;
   height: auto;
   margin: 0 auto 22px;
-  border-radius: 28px;
+  border-radius: 24px;
   background: transparent;
-  padding: 12px;
-  border: 1px solid rgba(var(--surface-rgb), 0.45);
-  box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.9);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  transition: transform 0.35s var(--ease);
 }
 
 .community .avatar-small:hover {
   transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 28px 52px -24px rgba(var(--violet-rgb), 0.5);
 }
 
 .community h2 {
