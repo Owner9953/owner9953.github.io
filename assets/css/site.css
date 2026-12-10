@@ -42,6 +42,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 78px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -1077,16 +1078,27 @@ p {
     ),
     rgba(12, 12, 20, 0.9);
   text-align: center;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.community:hover {
+  border-color: rgba(139, 92, 246, 0.4);
 }
 
 .community .avatar-small {
-  width: 96px;
-  margin: 0 auto 20px;
-  border-radius: 22px;
+  width: 120px;
+  margin: 0 auto 22px;
+  border-radius: 28px;
   background: transparent;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.9);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.community .avatar-small:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 28px 52px -24px rgba(139, 92, 246, 0.5);
 }
 
 .community h2 {
@@ -1448,5 +1460,22 @@ p {
   .hero-anim {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Low-end / small-screen performance ------------------------ */
+@media (max-width: 640px) {
+  .header,
+  .mobile-menu,
+  .card,
+  .shot,
+  .link-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .visual-glow,
+  .about-visual::before {
+    filter: none;
+    opacity: 0.5;
   }
 }
