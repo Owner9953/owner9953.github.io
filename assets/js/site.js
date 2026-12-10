@@ -302,6 +302,35 @@
   }
 
   /* --------------------------------------------------------
+     Section focus and announcements
+     Move focus to the new section heading and tell screen
+     readers which section they landed in.
+     -------------------------------------------------------- */
+  var liveRegion = document.getElementById("sr-status");
+  var SECTION_LABELS = {
+    home: "Home",
+    work: "What I do",
+    about: "About",
+    gallery: "Gallery",
+    faq: "FAQ",
+    community: "Community",
+  };
+
+  function focusSection(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    var heading = target.querySelector("h1, h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+    if (liveRegion) {
+      liveRegion.textContent =
+        (SECTION_LABELS[id] || id) + " section loaded";
+    }
+  }
+
+  /* --------------------------------------------------------
      Clean URL navigation (pushState) for in-page sections
      -------------------------------------------------------- */
   document.addEventListener("click", function (event) {
@@ -336,6 +365,7 @@
     }
     setActive(id);
     closeMenu();
+    focusSection(id);
   });
 
   /* Scroll to the section named in the URL on first load. */
@@ -365,6 +395,7 @@
       if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     }
     setActive(id);
+    focusSection(id);
   });
 
   /* --------------------------------------------------------

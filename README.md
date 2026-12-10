@@ -36,6 +36,7 @@ The site is:
 - 🌙 **Themeable** — six colour themes, saved in your browser.
 - ⚡ **Fast** — compressed WebP images and lazy loading.
 - 📴 **Offline-ready** — a small service worker keeps the core files available.
+- 🔤 **Self-hosted fonts** — no request goes to Google Fonts.
 
 **Live site:** [https://owner9953.zone.id/](https://owner9953.zone.id/)
 
@@ -115,11 +116,22 @@ The site is:
 
 ### 📴 Offline support
 
-- `sw.js` caches the core page, CSS, JavaScript, logo, and offline page.
-- Navigation requests use the network first, then the cache, then `offline.html`.
-- Other assets use the cache first, then the network.
-- The cache name is `owner9953-v2`.
-- **Important:** bump the cache name when you change core CSS or JavaScript. This makes returning visitors get the new files.
+- `sw.js` caches the core page, CSS, JavaScript, fonts, logo, and offline page.
+- Pages use the network first, then the cache, then `offline.html`.
+- Files use the cache first, then refresh in the background. A new CSS or JavaScript file replaces the old copy on the next visit, without a manual cache bump.
+- Only successful responses are cached. A 404 page never lands in the cache.
+- A failed file request returns a small error response instead of the offline page.
+- The cache name is `owner9953-v3`.
+- **Important:** bump the cache name when you change the `CORE` list in `sw.js`. The rest of the files refresh on their own.
+
+### 🔤 Fonts
+
+- Inter (body) and Syne (headings) are stored in `assets/fonts/` as variable woff2 files.
+- One file per family per script, instead of one file per weight.
+- `@font-face` rules sit at the top of `assets/css/site.css`.
+- Latin loads first. Latin-ext loads only when a character needs it.
+- The page preloads the two latin files, so text paints sooner.
+- No connection to `fonts.googleapis.com` or `fonts.gstatic.com`.
 
 ### 📈 Analytics
 
@@ -158,7 +170,7 @@ The site is:
 | Styles | CSS custom properties | One file, six themes, no preprocessor |
 | Behaviour | Vanilla JavaScript | No dependencies, no build step |
 | Images | WebP + one PNG | Small files, transparency, wide support |
-| Fonts | Inter + Syne | Clean body text and a bold display face |
+| Fonts | Self-hosted Inter + Syne | Variable woff2 files, no third-party font request |
 | Icons | Inline SVG | Sharp at any size, no icon font |
 | Hosting | GitHub Pages | Free, fast, and tied to the repo |
 | Analytics | GoatCounter | Privacy-friendly and cookie-free |
@@ -182,6 +194,11 @@ The site is:
 ├── assets/
 │   ├── css/
 │   │   └── site.css            # All styles, themes, layout, animations
+│   ├── fonts/
+│   │   ├── inter-latin.woff2   # Body font, latin
+│   │   ├── inter-latin-ext.woff2
+│   │   ├── syne-latin.woff2    # Display font, latin
+│   │   └── syne-latin-ext.woff2
 │   ├── js/
 │   │   └── site.js             # Menus, themes, URLs, FAQ, counters, lightbox
 │   └── img/
@@ -318,6 +335,16 @@ Search for these strings in `index.html`:
 
 Update the `href` and the visible label together.
 
+### Change the fonts
+
+The fonts are self-hosted. To use other ones:
+
+1. Put the woff2 files in `assets/fonts/`.
+2. Edit the `@font-face` rules at the top of `assets/css/site.css`.
+3. Update `--font-body` and `--font-display` in `:root`.
+4. Update the two `preload` links in the `<head>` of `index.html`.
+5. Update `CORE` in `sw.js`, then bump its cache name.
+
 ### Replace an image
 
 1. Put the new file in `assets/img/`.
@@ -450,6 +477,8 @@ The site deploys with GitHub Actions.
 - All other images use `loading="lazy"`.
 - Width and height attributes reserve space and stop layout shift.
 - Fonts use `display=swap`.
+- Fonts are self-hosted as two latin variable files. The page preloads them.
+- No third-party font request, no extra DNS lookup, no extra connection.
 - CSS and JavaScript are single small files.
 - No framework, no bundle, no runtime dependencies.
 - The service worker serves cached core files on repeat visits.
@@ -466,6 +495,28 @@ The site deploys with GitHub Actions.
 | Gallery 3 | 149 KB | 36 KB | ~76% |
 | Gallery 4 | 92 KB | 31 KB | ~67% |
 
+### Icon sizes
+
+| Icon | Before | After |
+| --- | ---: | ---: |
+| `favicon.png` | 93 KB | 21 KB |
+| `android-chrome-192x192.png` | 59 KB | 13 KB |
+| `android-chrome-512x512.png` | 295 KB | 59 KB |
+| `apple-touch-icon.png` | 53 KB | 12 KB |
+
+The icons keep the same pixels and colours. They are saved with a 256-colour palette, which suits flat icon art.
+
+### Font sizes
+
+| File | Size |
+| --- | ---: |
+| `inter-latin.woff2` | 48 KB |
+| `inter-latin-ext.woff2` | 85 KB |
+| `syne-latin.woff2` | 34 KB |
+| `syne-latin-ext.woff2` | 14 KB |
+
+A first visit loads the two latin files (82 KB) in two requests. The old setup made up to seven requests for the same faces. The latin-ext files load only when a character needs them.
+
 ---
 
 ## ♿ Accessibility notes
@@ -475,6 +526,7 @@ The site deploys with GitHub Actions.
 - The theme menu uses `role="listbox"` and `role="option"`.
 - The FAQ uses `aria-expanded` and `aria-controls`.
 - The lightbox uses a native dialog and returns focus.
+- A nav click moves focus to the target section heading and announces the section through a polite live region (`#sr-status`).
 - Images have alt text. Decorative images and icons are hidden from screen readers.
 - Motion is reduced when the visitor asks for it.
 - Colour is never the only way to show state.
@@ -503,15 +555,28 @@ It uses modern features such as CSS custom properties, `IntersectionObserver`, `
 | Clean URL shows 404 | The server does not use `404.html` | Use GitHub Pages or a server with a custom 404 |
 | Theme does not save | `localStorage` is blocked | Check browser privacy settings |
 | Images do not load | Wrong path or missing file | Check `assets/img/` and the `src` value |
-| Old CSS still shows | Service worker cache | Bump `CACHE` in `sw.js` and reload |
+| Old CSS still shows | Service worker cache | Reload once. The new file replaces the old copy in the background. Bump `CACHE` in `sw.js` only when the `CORE` list changes |
+| Fonts do not load | Wrong path in `@font-face` | Check `assets/fonts/` and the `url()` values in `site.css` |
 | Lightbox does not open | JavaScript error | Open DevTools and check the console |
 | Mobile menu stays open | Click target outside `.nav-bar` | Check the menu script and `is-open` class |
-| Fonts look different | Google Fonts blocked | The fallback font is used |
+| Fonts look different | A font file is missing or blocked | Check `assets/fonts/` and the `@font-face` URLs; the fallback font shows until it loads |
 | Analytics shows nothing | Ad blocker or GoatCounter blocked | Test in a clean browser profile |
 
 ---
 
 ## 🗓️ Changelog
+
+### 10 December 2026 — Update-safe cache, own fonts, lighter icons
+
+- 🔁 Rewrote the service worker. Pages are network first. Files are cache first, then refresh in the background.
+- 🚫 Only successful responses are cached, so a 404 page cannot be stored under a clean URL.
+- 🛟 A failed file request now returns an error response instead of the offline page.
+- 🔤 Moved Inter and Syne to `assets/fonts/` as variable woff2 files. No Google Fonts request remains.
+- ⚡ A first visit now needs two font requests instead of up to seven.
+- ⬇️ Added `preload` for the two latin font files.
+- 🪶 Shrunk four icon files to a 256-colour palette: favicon 93 → 21 KB, 192 icon 59 → 13 KB, 512 icon 295 → 59 KB, Apple touch icon 53 → 12 KB.
+- ♿ A nav click now moves focus to the section heading and announces the section in a live region.
+- 🧹 Added `.visually-hidden` helper styles and removed the outline on focused headings.
 
 ### 10 December 2026 — Rules for coding agents
 
@@ -563,7 +628,7 @@ It uses modern features such as CSS custom properties, `IntersectionObserver`, `
 
 This is a personal project. The text, images, and design belong to Owner9953 unless stated otherwise. Please do not copy the site as your own without permission.
 
-- Fonts: [Inter](https://fonts.google.com/specimen/Inter) and [Syne](https://fonts.google.com/specimen/Syne) from Google Fonts.
+- Fonts: [Inter](https://fonts.google.com/specimen/Inter) and [Syne](https://fonts.google.com/specimen/Syne), self-hosted from Google Fonts files. Both are licensed under the SIL Open Font License.
 - Icons: inline SVG, drawn for this site.
 - Analytics: [GoatCounter](https://www.goatcounter.com/).
 - Hosting: [GitHub Pages](https://pages.github.com/).
@@ -578,8 +643,8 @@ Use this list for every change:
 - [ ] Check the page on desktop and mobile.
 - [ ] Check the browser console for errors.
 - [ ] Follow [AGENTS.md](AGENTS.md).
-- [ ] Bump `CACHE` in `sw.js` if core files changed.
-- [ ] Update the image map or feature notes in this README.
+- [ ] Bump `CACHE` in `sw.js` if the `CORE` list changed.
+- [ ] Update the image map, font notes, or feature notes in this README.
 - [ ] Add a line to the changelog with the date.
 - [ ] Commit with a clear message.
 - [ ] Push to `main`.

@@ -13,9 +13,10 @@ text, layout, styles, scripts, images, links, config, or deploy files.
 
 ## 2. Bump the service worker cache
 
-If you change `assets/css/site.css`, `assets/js/site.js`, the core images, or any
-file in the offline set, bump `CACHE` in `sw.js` (for example `owner9953-v2` →
-`owner9953-v3`). Without this, returning visitors keep the old files.
+`sw.js` refreshes cached files in the background, so a normal CSS or JavaScript
+change reaches visitors on their next visit. You only need to bump `CACHE` in
+`sw.js` when the `CORE` list changes, for example when you add or remove a file
+from the offline set.
 
 ## 3. Check before you finish
 
@@ -27,5 +28,6 @@ file in the offline set, bump `CACHE` in `sw.js` (for example `owner9953-v2` →
 ## 4. Keep the site simple
 
 - Plain HTML, CSS, and JavaScript. No framework, no build step, no new dependencies.
+- Fonts are self-hosted in `assets/fonts/`. Do not add a link to Google Fonts.
 - Edit files in place; do not rewrite the project for a small fix.
 - Images go in `assets/img/` as WebP. Keep the hero PNG for social previews only.
