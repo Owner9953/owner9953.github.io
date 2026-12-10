@@ -913,59 +913,129 @@ p {
 /* Gallery -------------------------------------------------- */
 .gallery {
   display: grid;
-  gap: 18px;
+  gap: 16px;
   grid-template-columns: 1fr;
 }
 
 .shot {
   position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 26px;
   border: 1px solid var(--line);
+  background: radial-gradient(
+      120% 120% at 10% 0%,
+      rgba(var(--violet-rgb), 0.13),
+      transparent 55%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(var(--surface-rgb), 0.06),
+      rgba(var(--surface-rgb), 0.012)
+    );
+  box-shadow: inset 0 1px 0 rgba(var(--surface-rgb), 0.08);
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background: linear-gradient(
-    165deg,
-    rgba(var(--surface-rgb), 0.05),
-    rgba(var(--surface-rgb), 0.012)
+    140deg,
+    rgba(var(--violet-rgb), 0.18),
+    transparent 42%,
+    rgba(var(--cyan-rgb), 0.14)
   );
-  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
 }
 
 .shot:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   border-color: var(--line-strong);
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+}
+
+.shot:hover::after {
+  opacity: 1;
 }
 
 .shot-media {
+  position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   padding: 16px;
-  background: transparent;
+  overflow: hidden;
 }
 
 .shot-media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.5s var(--ease);
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
+  transition: transform 0.55s var(--ease), filter 0.55s var(--ease);
 }
 
 .shot:hover .shot-media img {
-  transform: scale(1.05);
+  transform: scale(1.06) translateY(-2px);
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.45));
+}
+
+.shot-slot {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  border-radius: 20px;
+  border: 1px dashed rgba(var(--surface-rgb), 0.22);
+  background: radial-gradient(
+      circle at 50% 38%,
+      rgba(var(--violet-rgb), 0.22),
+      transparent 62%
+    ),
+    rgba(var(--surface-rgb), 0.025);
+  color: var(--muted);
+  text-align: center;
+}
+
+.shot-slot span {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(var(--surface-rgb), 0.38);
+}
+
+.shot-slot small {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--surface-rgb), 0.5);
 }
 
 .shot-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 15px 18px;
+  gap: 12px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--line);
+  background: rgba(var(--bg-rgb), 0.28);
 }
 
 .shot-body h3 {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  color: #f2f2f9;
+  color: var(--text-strong);
 }
 
 .shot-body p {
@@ -976,13 +1046,46 @@ p {
 
 .shot-tag {
   flex: 0 0 auto;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  background: rgba(var(--surface-rgb), 0.04);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b9bbd0;
+  color: var(--text-strong);
+}
+
+@media (min-width: 640px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shot--feature {
+    grid-column: span 2;
+  }
+
+  .shot--feature .shot-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .shot--feature {
+    grid-column: span 2;
+  }
+
+  .shot--feature .shot-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .shot--tall .shot-media {
+    aspect-ratio: 3 / 4;
+  }
 }
 
 /* FAQ ------------------------------------------------------ */
@@ -1350,10 +1453,6 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .link-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1373,10 +1472,6 @@ p {
   }
 
   .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .gallery {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
