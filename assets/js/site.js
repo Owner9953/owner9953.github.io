@@ -10,30 +10,53 @@
   ).matches;
 
   /* --------------------------------------------------------
-     Theme toggle (dark / light)
+     Theme toggle (cycle through available themes)
      -------------------------------------------------------- */
+  var THEMES = ["dark", "light", "midnight", "cyber", "forest", "sunset"];
+  var THEME_LABELS = {
+    dark: "Dark",
+    light: "Light",
+    midnight: "Midnight",
+    cyber: "Cyber",
+    forest: "Forest",
+    sunset: "Sunset",
+  };
   var themeToggle = document.querySelector("[data-theme-toggle]");
 
+  function normalizeTheme(theme) {
+    return THEMES.indexOf(theme) >= 0 ? theme : "dark";
+  }
+
   function applyTheme(theme) {
+    theme = normalizeTheme(theme);
     document.documentElement.setAttribute("data-theme", theme);
     if (themeToggle) {
+      var idx = THEMES.indexOf(theme);
+      var next = THEMES[(idx + 1) % THEMES.length];
       themeToggle.setAttribute(
         "aria-label",
-        theme === "light" ? "Switch to dark theme" : "Switch to light theme"
+        "Switch to " + THEME_LABELS[next] + " theme"
       );
+      themeToggle.setAttribute("title", THEME_LABELS[theme]);
     }
   }
 
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      var current = document.documentElement.getAttribute("data-theme");
-      var next = current === "light" ? "dark" : "light";
+      var current = normalizeTheme(
+        document.documentElement.getAttribute("data-theme")
+      );
+      var idx = THEMES.indexOf(current);
+      var next = THEMES[(idx + 1) % THEMES.length];
       applyTheme(next);
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
     });
   }
+
+  /* Sync toggle label with the theme set by the inline head script. */
+  applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
 
   /* --------------------------------------------------------
      Mobile menu
@@ -96,18 +119,60 @@
   /* --------------------------------------------------------
      Active section highlight in the nav
      -------------------------------------------------------- */
+  var sectionPaths = {
+    "/": "home",
+    "/home": "home",
+    "/work": "work",
+    "/about": "about",
+    "/gallery": "gallery",
+    "/faq": "faq",
+    "/community": "community",
+  };
+
+  function sectionIdFromPath(pathname) {
+    var p = (pathname || "/").replace(/\/+$/, "");
+    if (p === "") p = "/";
+    return sectionPaths[p] || null;
+  }
+
+  function pathForSection(id) {
+    return id === "home" ? "/" : "/" + id;
+  }
+
   var navLinks = Array.prototype.slice.call(
-    document.querySelectorAll('.nav-links a[href^="#"]')
-  );
+    document.querySelectorAll(".nav-links a")
+  ).filter(function (link) {
+    var href = link.getAttribute("href");
+    if (!href) return false;
+    try {
+      return !!sectionIdFromPath(
+        new URL(href, location.origin).pathname
+      );
+    } catch (e) {
+      return false;
+    }
+  });
   var sections = navLinks
     .map(function (link) {
-      return document.querySelector(link.getAttribute("href"));
+      var href = link.getAttribute("href");
+      try {
+        return document.getElementById(
+          sectionIdFromPath(new URL(href, location.origin).pathname)
+        );
+      } catch (e) {
+        return null;
+      }
     })
     .filter(Boolean);
 
   function setActive(id) {
     navLinks.forEach(function (link) {
-      var match = link.getAttribute("href") === "#" + id;
+      var href = link.getAttribute("href");
+      var linkId = null;
+      try {
+        linkId = sectionIdFromPath(new URL(href, location.origin).pathname);
+      } catch (e) {}
+      var match = linkId === id;
       link.classList.toggle("is-active", match);
       if (match) {
         link.setAttribute("aria-current", "true");
@@ -131,8 +196,22 @@
           if (visible.get(section.id)) current = section.id;
         });
 
-        if (current) setActive(current);
-        else if (window.scrollY < 200) setActive("home");
+        if (current) {
+          setActive(current);
+          var targetPath = pathForSection(current);
+          if (location.pathname !== targetPath) {
+            try {
+              history.replaceState({ section: current }, "", targetPath);
+            } catch (e) {}
+          }
+        } else if (window.scrollY < 200) {
+          setActive("home");
+          if (location.pathname !== "/") {
+            try {
+              history.replaceState({ section: "home" }, "", "/");
+            } catch (e) {}
+          }
+        }
       },
       { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
     );
@@ -141,6 +220,72 @@
       navObserver.observe(section);
     });
   }
+
+  /* --------------------------------------------------------
+     Clean URL navigation (pushState) for in-page sections
+     -------------------------------------------------------- */
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a");
+    if (!link) return;
+    var href = link.getAttribute("href");
+    if (!href || href.charAt(0) === "#") return;
+    var url;
+    try {
+      url = new URL(href, location.origin);
+    } catch (e) {
+      return;
+    }
+    if (url.origin !== location.origin) return;
+    var id = sectionIdFromPath(url.pathname);
+    if (!id) return;
+    event.preventDefault();
+    if (url.pathname !== location.pathname) {
+      try {
+        history.pushState({ section: id }, "", url.pathname);
+      } catch (e) {}
+    } else {
+      try {
+        history.replaceState({ section: id }, "", url.pathname);
+      } catch (e) {}
+    }
+    var target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    } else if (id === "home") {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    setActive(id);
+    closeMenu();
+  });
+
+  /* Scroll to the section named in the URL on first load. */
+  (function initialScroll() {
+    var id = sectionIdFromPath(location.pathname);
+    if (!id || id === "home") return;
+    function go() {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "auto" });
+    }
+    if (document.readyState === "complete") {
+      setTimeout(go, 60);
+    } else {
+      window.addEventListener("load", function () {
+        setTimeout(go, 60);
+      });
+    }
+  })();
+
+  window.addEventListener("popstate", function () {
+    var id = sectionIdFromPath(location.pathname);
+    if (!id) return;
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    } else {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    setActive(id);
+  });
 
   /* --------------------------------------------------------
      Scroll reveal

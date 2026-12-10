@@ -41,12 +41,12 @@
       }
       .legal h1 {
         font-size: clamp(2rem, 5vw, 3rem);
-        color: #fff;
+        color: var(--text-strong);
         margin-bottom: 10px;
       }
       .legal h2 {
         font-size: 1.25rem;
-        color: #fff;
+        color: var(--text-strong);
         margin-top: 38px;
       }
       .legal p,
@@ -62,7 +62,7 @@
       }
       .updated {
         font-size: 0.82rem;
-        color: rgba(255, 255, 255, 0.4);
+        color: var(--muted);
       }
     </style>
   </head>
@@ -73,9 +73,8 @@
           <img src="/assets/img/logo.webp" alt="" width="38" height="38" />
           <span>Owner9953 <small>Gamer &amp; techie</small></span>
         </a>
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme" data-theme-toggle style="margin-right:10px">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:20px;height:20px"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" /></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:20px;height:20px"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round" /></svg>
+        <button class="theme-toggle" type="button" aria-label="Switch theme" data-theme-toggle style="margin-right:10px">
+          <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:20px;height:20px"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" stroke="none" /></svg>
         </button>
         <a class="btn btn-ghost" href="/">Back to site</a>
       </div>
@@ -140,14 +139,23 @@
     <script data-goatcounter="https://owner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script>
       (function () {
+        var THEMES = ["dark", "light", "midnight", "cyber", "forest", "sunset"];
+        var LABELS = { dark: "Dark", light: "Light", midnight: "Midnight", cyber: "Cyber", forest: "Forest", sunset: "Sunset" };
         var btn = document.querySelector("[data-theme-toggle]");
         if (!btn) return;
+        function norm(t) { return THEMES.indexOf(t) >= 0 ? t : "dark"; }
+        function apply(t) {
+          t = norm(t);
+          document.documentElement.setAttribute("data-theme", t);
+          var next = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
+          btn.setAttribute("aria-label", "Switch to " + LABELS[next] + " theme");
+        }
+        apply(document.documentElement.getAttribute("data-theme"));
         btn.addEventListener("click", function () {
-          var cur = document.documentElement.getAttribute("data-theme");
-          var next = cur === "light" ? "dark" : "light";
-          document.documentElement.setAttribute("data-theme", next);
+          var cur = norm(document.documentElement.getAttribute("data-theme"));
+          var next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+          apply(next);
           try { localStorage.setItem("theme", next); } catch (e) {}
-          btn.setAttribute("aria-label", next === "light" ? "Switch to dark theme" : "Switch to light theme");
         });
       })();
     </script>

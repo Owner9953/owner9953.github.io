@@ -8,6 +8,28 @@
     <script>
       (function () {
         try {
+          var known = {
+            "/": 1,
+            "/home": 1,
+            "/work": 1,
+            "/about": 1,
+            "/gallery": 1,
+            "/faq": 1,
+            "/community": 1,
+          };
+          var p = (location.pathname || "/").replace(/\/+$/, "");
+          if (p === "") p = "/";
+          if (known[p]) {
+            sessionStorage.setItem(
+              "spa_path",
+              location.pathname + location.search + location.hash
+            );
+            location.replace("/");
+          }
+        } catch (e) {}
+      })();
+      (function () {
+        try {
           var t = localStorage.getItem("theme");
           if (!t) {
             t = window.matchMedia("(prefers-color-scheme: light)").matches

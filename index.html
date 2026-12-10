@@ -23,6 +23,19 @@
         } catch (e) {}
       })();
     </script>
+    <script>
+      (function () {
+        try {
+          var p = sessionStorage.getItem("spa_path");
+          if (p) {
+            sessionStorage.removeItem("spa_path");
+            if (p !== location.pathname + location.search + location.hash) {
+              history.replaceState(null, "", p);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://owner9953.zone.id/" />
 
     <!-- Social sharing (Open Graph + Twitter) -->
@@ -97,7 +110,7 @@
          ====================================================== -->
     <header class="site-header">
       <div class="wrap nav-bar">
-        <a class="brand" href="#home" aria-label="Owner9953 — back to top">
+        <a class="brand" href="/" aria-label="Owner9953 — back to top">
           <img src="assets/img/logo.webp" alt="" width="38" height="38" />
           <span>
             Owner9953
@@ -107,12 +120,12 @@
 
         <nav aria-label="Primary">
           <ul class="nav-links" id="primary-nav">
-            <li><a href="#home" class="is-active">Home</a></li>
-            <li><a href="#work">What I do</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#community">Community</a></li>
+            <li><a href="/" class="is-active">Home</a></li>
+            <li><a href="/work">What I do</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/community">Community</a></li>
           </ul>
         </nav>
 
@@ -123,12 +136,9 @@
             aria-label="Switch to light theme"
             data-theme-toggle
           >
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
-            </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linejoin="round" />
+            <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 0 0 18" fill="currentColor" stroke="none" />
             </svg>
           </button>
 
@@ -190,7 +200,7 @@
             </p>
 
             <div class="hero-cta hero-anim" style="--delay: 340ms">
-              <a class="btn btn-primary" href="#gallery" data-goatcounter-click="view-work">
+              <a class="btn btn-primary" href="/gallery" data-goatcounter-click="view-work">
                 View my work
                 <svg
                   viewBox="0 0 24 24"
@@ -545,10 +555,6 @@
             </article>
           </div>
 
-          <p class="gallery-note">
-            Placeholder note — drop new images into assets/img/ and update the
-            src values above.
-          </p>
         </div>
       </section>
 
@@ -879,7 +885,7 @@
       <div class="wrap">
         <div class="footer-top">
           <div class="footer-brand">
-            <a class="brand" href="#home">
+            <a class="brand" href="/">
               <img src="assets/img/logo.webp" alt="" width="38" height="38" />
               <span>
                 Owner9953
@@ -913,10 +919,10 @@
             <div class="footer-col">
               <h3>This page</h3>
               <ul>
-                <li><a href="#work">What I do</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#faq">FAQ</a></li>
+                <li><a href="/work">What I do</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/gallery">Gallery</a></li>
+                <li><a href="/faq">FAQ</a></li>
               </ul>
             </div>
 
@@ -935,7 +941,7 @@
           <ul>
             <li><a href="/privacy/">Privacy</a></li>
             <li><a href="/terms/">Terms</a></li>
-            <li><a href="#home">Back to top</a></li>
+            <li><a href="/">Back to top</a></li>
           </ul>
         </div>
       </div>
