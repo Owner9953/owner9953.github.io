@@ -1,798 +1,892 @@
 <!doctype html>
-<html class="no-js" lang="en">
+<html lang="en">
   <head>
-    <!-- Meta Tags -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Owner9953 — Gamer &amp; Techie</title>
     <meta name="author" content="Owner9953" />
     <meta
       name="description"
-      content="Owner9953's official portfolio — gamer, techie, and creator. Projects, skills, and the journey across gaming, coding, content, and exploration."
+      content="Owner, also known as Owner9953 — gamer and techie from Asia. Minecraft servers, websites, content creation, and the tools worth exploring."
     />
-    <meta
-      name="keywords"
-      content="Owner9953, portfolio, gamer, techie, developer, projects, gaming, content creation"
-    />
-    <!-- Open Graph / Facebook -->
+    <meta name="theme-color" content="#06060b" />
+    <link rel="canonical" href="https://owner9953.github.io/" />
+
+    <!-- Social sharing (Open Graph + Twitter) -->
     <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Owner9953" />
     <meta property="og:url" content="https://owner9953.github.io/" />
-    <meta property="og:title" content="Owner9953 — Portfolio" />
+    <meta property="og:title" content="Owner9953 — Gamer &amp; Techie" />
     <meta
       property="og:description"
-      content="Gamer, techie, and creator. Projects, skills, and the journey across gaming, coding, content, and exploration."
+      content="Owner, also known as Owner9953 — gamer and techie from Asia. Minecraft servers, websites, content creation, and the tools worth exploring."
     />
     <meta
       property="og:image"
       content="https://owner9953.github.io/assets/img/hero_img_1.png"
     />
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://owner9953.github.io/" />
-    <meta property="twitter:title" content="Owner9953 — Portfolio" />
+    <meta property="og:image:alt" content="Owner9953 Minecraft avatar" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Owner9953 — Gamer &amp; Techie" />
     <meta
-      property="twitter:description"
-      content="Gamer, techie, and creator. Projects, skills, and the journey across gaming, coding, content, and exploration."
+      name="twitter:description"
+      content="Gamer and techie from Asia. Minecraft servers, websites, content creation, and the tools worth exploring."
     />
     <meta
-      property="twitter:image"
+      name="twitter:image"
       content="https://owner9953.github.io/assets/img/hero_img_1.png"
     />
-    <!-- Favicon -->
+
     <link rel="icon" href="assets/img/favicon.png" />
-    <!-- Fonts -->
+
+    <!-- Fonts (same families the older site used) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- Tailwind-built stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <link rel="stylesheet" href="assets/css/site.css" />
   </head>
 
   <body>
-    <!-- Preloader (kept — driven by assets/js/main.js). -->
-    <div class="cs_preloader" aria-hidden="true">
-      <div class="cs_preloader_in"></div>
-      <span>Hello, There!</span>
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header -->
-    <header class="cs_site_header cs_sticky_header">
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10">
-        <div class="flex items-center justify-between py-4">
+    <!-- ======================================================
+         HEADER — sticky nav
+         ====================================================== -->
+    <header class="site-header">
+      <div class="wrap nav-bar">
+        <a class="brand" href="#home" aria-label="Owner9953 — back to top">
+          <img src="assets/img/logo.svg" alt="" width="38" height="38" />
+          <span>
+            Owner9953
+            <small>Gamer &amp; techie</small>
+          </span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="primary-nav">
+            <li><a href="#home" class="is-active">Home</a></li>
+            <li><a href="#work">What I do</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#community">Community</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
           <a
-            class="cs_site_branding"
-            href="index.html"
-            aria-label="Owner9953 — home"
+            class="btn btn-primary nav-cta"
+            href="https://discord.gg/9stMPnujZq"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <img
-              src="assets/img/logo.svg"
-              alt="Owner9953 Logo"
-              class="h-9 w-auto"
-            />
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.3 4.5A19 19 0 0 0 15.7 3l-.3.7a17 17 0 0 0-6.8 0L8.3 3a19 19 0 0 0-4.6 1.5C1 9.3.4 14 1.3 18.5A19 19 0 0 0 7 21l.7-1.3c-.9-.3-1.8-.8-2.6-1.3l.6-.5a13.6 13.6 0 0 0 12.6 0l.6.5c-.8.5-1.7 1-2.6 1.3L17 21a19 19 0 0 0 5.7-2.5c1-5.2.1-9.9-2.4-14ZM8.4 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.2 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"
+              />
+            </svg>
+            Join Discord
           </a>
 
-          <nav class="cs_nav" aria-label="Primary">
-            <ul class="cs_nav_list">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#faq">FAQ</a></li>
-            </ul>
-          </nav>
-
-          <div class="cs_main_header_right">
-            <a
-              href="https://eer.su/Owner"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cs-btn cs-type-1"
-            >
-              <svg
-                class="h-4 w-4"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-              <span>Profile</span>
-            </a>
-          </div>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <span></span>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- Hero -->
-    <section class="cs_hero cs_shape_wrap" id="home">
-      <div class="cs_shape cs_shape_position_1"></div>
-      <div class="cs_shape cs_shape_position_2"></div>
+    <main id="main">
+      <!-- ====================================================
+           HERO
+           ==================================================== -->
+      <section class="hero" id="home">
+        <div class="hero-mesh" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
 
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10">
-        <div class="cs_hero_in flex flex-col items-center text-center">
-          <h1
-            class="cs_hero_title text-5xl font-display font-semibold tracking-tight text-white/95 sm:text-6xl md:text-7xl"
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="hero-badge hero-anim" style="--delay: 40ms">
+              <span class="dot" aria-hidden="true"></span>
+              Available for collabs and server work
+            </p>
+
+            <h1 class="hero-anim" style="--delay: 120ms">
+              Hi, I'm Owner!
+              <span class="line-2 grad-text">AKA Owner9953</span>
+            </h1>
+
+            <p class="hero-tagline hero-anim" style="--delay: 200ms">
+              Gamer and Techie
+            </p>
+
+            <p class="hero-lead hero-anim" style="--delay: 260ms">
+              I run Minecraft and Discord servers, build small websites, and
+              make content. Based in Asia. Always testing something new.
+            </p>
+
+            <div class="hero-cta hero-anim" style="--delay: 340ms">
+              <a class="btn btn-primary" href="#gallery">
+                View my work
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a
+                class="btn btn-ghost"
+                href="https://discord.gg/9stMPnujZq"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20.3 4.5A19 19 0 0 0 15.7 3l-.3.7a17 17 0 0 0-6.8 0L8.3 3a19 19 0 0 0-4.6 1.5C1 9.3.4 14 1.3 18.5A19 19 0 0 0 7 21l.7-1.3c-.9-.3-1.8-.8-2.6-1.3l.6-.5a13.6 13.6 0 0 0 12.6 0l.6.5c-.8.5-1.7 1-2.6 1.3L17 21a19 19 0 0 0 5.7-2.5c1-5.2.1-9.9-2.4-14ZM8.4 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.2 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"
+                  />
+                </svg>
+                Join my Discord
+              </a>
+            </div>
+
+            <div class="hero-meta hero-anim" style="--delay: 420ms">
+              <span><i aria-hidden="true"></i> Asia</span>
+              <span><i aria-hidden="true"></i> Student</span>
+              <span><i aria-hidden="true"></i> English · Hindi · Punjabi · Urdu</span>
+            </div>
+          </div>
+
+          <div
+            class="hero-visual hero-anim"
+            style="--delay: 300ms"
+            aria-label="Owner9953's Minecraft avatar"
           >
-            Hi, I’m Owner!<br />AKA Owner9953
-          </h1>
-          <p class="cs_hero_subtitle mt-6 text-lg font-medium text-white/70">
-            <svg
-              class="mr-2 inline h-5 w-5 text-[var(--color-accent)]"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M18.122 17.645a7.185 7.185 0 0 1-2.656 2.495 7.06 7.06 0 0 1-3.52.853 6.617 6.617 0 0 1-3.306-.718 6.73 6.73 0 0 1-2.54-2.266c-2.672-4.57.287-8.846.887-9.668A4.448 4.448 0 0 0 8.07 6.31 4.49 4.49 0 0 0 7.997 4c1.284.965 6.43 3.258 5.525 10.631 1.496-1.136 2.7-3.046 2.846-6.216 1.43 1.061 3.985 5.462 1.754 9.23Z"
+            <div class="visual-glow" aria-hidden="true"></div>
+            <div class="avatar-frame">
+              <img
+                src="assets/img/hero_img_1.png"
+                alt="Owner9953's Minecraft avatar wearing a dark red coat and a crown"
+                width="640"
+                height="640"
+                fetchpriority="high"
               />
-            </svg>
-            Gamer and Techie
+            </div>
+            <span class="avatar-chip one">
+              <span class="mini" aria-hidden="true"></span>
+              Minecraft server owner
+            </span>
+            <span class="avatar-chip two">
+              <span class="mini" aria-hidden="true"></span>
+              Tech tinkerer
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           WHAT I DO
+           ==================================================== -->
+      <section class="section" id="work">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">What I do</p>
+            <h2>Four things, one <span class="grad-text">owner</span>.</h2>
+            <p>
+              Gaming, code, content, and the hunt for new tools. Each one feeds
+              the others.
+            </p>
+          </div>
+
+          <div class="grid-cards">
+            <article class="card reveal" style="--delay: 0ms">
+              <span class="card-index" aria-hidden="true">01</span>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path
+                    d="M7.5 7h9A5.5 5.5 0 0 1 22 12.5c0 3-1.9 5.5-4.3 5.5-1.4 0-2.4-.9-3.2-2H9.5c-.8 1.1-1.8 2-3.2 2C3.9 18 2 15.5 2 12.5A5.5 5.5 0 0 1 7.5 7Z"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M8 10.5v3M6.5 12h3M16.5 11.2h.01M18.3 13h.01" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Gaming</h3>
+              <p>
+                Long sessions in Minecraft, Asphalt and Call of Duty — plus
+                whatever comes next.
+              </p>
+              <div class="card-tags">
+                <span>Minecraft</span><span>Asphalt</span><span>Call of Duty</span>
+              </div>
+            </article>
+
+            <article class="card reveal" style="--delay: 70ms">
+              <span class="card-index" aria-hidden="true">02</span>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Coding</h3>
+              <p>
+                Building websites, tinkering with small scripts, and fixing
+                what breaks along the way.
+              </p>
+              <div class="card-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </article>
+
+            <article class="card reveal" style="--delay: 140ms">
+              <span class="card-index" aria-hidden="true">03</span>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="2.5" y="6" width="13" height="12" rx="3" />
+                  <path d="m15.5 11.5 5-3.2v7.4l-5-3.2" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Content creation</h3>
+              <p>
+                Videos on YouTube and a busy Discord — where the community
+                actually hangs out.
+              </p>
+              <div class="card-tags">
+                <span>YouTube</span><span>Discord</span>
+              </div>
+            </article>
+
+            <article class="card reveal" style="--delay: 210ms">
+              <span class="card-index" aria-hidden="true">04</span>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16.5 16.5 4.5 4.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Exploration</h3>
+              <p>
+                Digging through new assets, AI tools and odd software — then
+                keeping what works.
+              </p>
+              <div class="card-tags">
+                <span>Assets</span><span>AI</span><span>New tools</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           ABOUT
+           ==================================================== -->
+      <section class="section" id="about">
+        <div class="wrap about-grid">
+          <figure class="about-visual reveal" style="margin: 0">
+            <img
+              src="assets/img/history_left_1.png"
+              alt="Owner9953's Minecraft character in a dark red coat"
+              width="420"
+              height="420"
+              loading="lazy"
+            />
+            <figcaption>
+              <span class="mini" aria-hidden="true"></span>
+              In-game me — red coat, crown, always moving.
+            </figcaption>
+          </figure>
+
+          <div class="about-copy reveal" style="--delay: 80ms">
+            <p class="eyebrow">About</p>
+            <h2>Hi, I am Owner AKA Owner9953!</h2>
+            <p>
+              A younger gamer and techie. I have managed a fair number of
+              servers and a fair number of games along the way.
+            </p>
+            <p>
+              Most of my time goes to games, movies and music, and tech that is
+              worth learning. When something breaks, I usually try to fix it
+              myself first.
+            </p>
+
+            <ul class="fact-list">
+              <li>
+                <span class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                Games — Minecraft, Asphalt, Call of Duty
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                Movies and music, any day
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                Tech, servers and new tools
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           STATS
+           PLACEHOLDER NUMBERS — change data-count-to below.
+           Add/remove a whole <div class="stat"> block to change the list.
+           ==================================================== -->
+      <section class="section" id="stats" aria-label="Numbers">
+        <div class="wrap">
+          <div class="stats-panel reveal">
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-value">
+                  <span data-count-to="6">0</span><span class="suffix">+</span>
+                </div>
+                <p class="stat-label">Years of experience</p>
+              </div>
+              <div class="stat">
+                <div class="stat-value">
+                  <span data-count-to="18">0</span><span class="suffix">+</span>
+                </div>
+                <p class="stat-label">Minecraft servers managed</p>
+              </div>
+              <div class="stat">
+                <div class="stat-value">
+                  <span data-count-to="24">0</span><span class="suffix">+</span>
+                </div>
+                <p class="stat-label">Discord servers managed</p>
+              </div>
+              <div class="stat">
+                <div class="stat-value">
+                  <span data-count-to="64">0</span><span class="suffix">+</span>
+                </div>
+                <p class="stat-label">Happy clients</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           GALLERY
+           IMAGES: assets/img/collection_1.png … collection_4.png
+           Replace a file (keep the name) or swap the src below.
+           ==================================================== -->
+      <section class="section" id="gallery">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Gallery</p>
+            <h2>Minecraft avatars, <span class="grad-text">four angles</span>.</h2>
+            <p>The same character, different poses. Renders from my own setup.</p>
+          </div>
+
+          <div class="gallery">
+            <article class="shot reveal" style="--delay: 0ms">
+              <div class="shot-media">
+                <img
+                  src="assets/img/collection_1.png"
+                  alt="Minecraft avatar of Owner9953 standing, dark red coat and black shirt"
+                  width="270"
+                  height="270"
+                  loading="lazy"
+                />
+              </div>
+              <div class="shot-body">
+                <div>
+                  <h3>Owner9953</h3>
+                  <p>Front pose</p>
+                </div>
+                <span class="shot-tag">01</span>
+              </div>
+            </article>
+
+            <article class="shot reveal" style="--delay: 70ms">
+              <div class="shot-media">
+                <img
+                  src="assets/img/collection_2.png"
+                  alt="Minecraft avatar of Owner9953 with one arm raised, dark red coat"
+                  width="270"
+                  height="270"
+                  loading="lazy"
+                />
+              </div>
+              <div class="shot-body">
+                <div>
+                  <h3>Owner9953</h3>
+                  <p>Arms up</p>
+                </div>
+                <span class="shot-tag">02</span>
+              </div>
+            </article>
+
+            <article class="shot reveal" style="--delay: 140ms">
+              <div class="shot-media">
+                <img
+                  src="assets/img/collection_3.png"
+                  alt="Minecraft avatar of Owner9953 in a walk pose with a dark red coat"
+                  width="270"
+                  height="270"
+                  loading="lazy"
+                />
+              </div>
+              <div class="shot-body">
+                <div>
+                  <h3>Owner9953</h3>
+                  <p>Walk cycle</p>
+                </div>
+                <span class="shot-tag">03</span>
+              </div>
+            </article>
+
+            <article class="shot reveal" style="--delay: 210ms">
+              <div class="shot-media">
+                <img
+                  src="assets/img/collection_4.png"
+                  alt="Minecraft avatar of Owner9953 mid-run, dark red coat and crown"
+                  width="270"
+                  height="270"
+                  loading="lazy"
+                />
+              </div>
+              <div class="shot-body">
+                <div>
+                  <h3>Owner9953</h3>
+                  <p>Mid-run</p>
+                </div>
+                <span class="shot-tag">04</span>
+              </div>
+            </article>
+          </div>
+
+          <p class="gallery-note">
+            Placeholder note — drop new images into assets/img/ and update the
+            src values above.
           </p>
-          <div class="cs_hero_btns mt-8 flex items-center gap-4">
-            <a href="#scroll-down" class="cs-btn"><span>Start</span></a>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           FAQ
+           ==================================================== -->
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2>Questions, <span class="grad-text">answered</span>.</h2>
+            <p>Short answers. Tap a question to open it.</p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item reveal">
+              <h3 style="margin: 0">
+                <button
+                  class="faq-q"
+                  type="button"
+                  id="faq-q1"
+                  aria-expanded="false"
+                  aria-controls="faq-a1"
+                >
+                  Who are you?
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+                <div class="faq-a-inner">
+                  <p>
+                    I'm Owner, also known as Owner9953 — a gamer and techie.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" style="--delay: 60ms">
+              <h3 style="margin: 0">
+                <button
+                  class="faq-q"
+                  type="button"
+                  id="faq-q2"
+                  aria-expanded="false"
+                  aria-controls="faq-a2"
+                >
+                  Where are you from?
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+                <div class="faq-a-inner"><p>I'm from Asia.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" style="--delay: 120ms">
+              <h3 style="margin: 0">
+                <button
+                  class="faq-q"
+                  type="button"
+                  id="faq-q3"
+                  aria-expanded="false"
+                  aria-controls="faq-a3"
+                >
+                  How old are you?
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+                <div class="faq-a-inner"><p>I'm 18+ years old.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" style="--delay: 180ms">
+              <h3 style="margin: 0">
+                <button
+                  class="faq-q"
+                  type="button"
+                  id="faq-q4"
+                  aria-expanded="false"
+                  aria-controls="faq-a4"
+                >
+                  What's your gender?
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+                <div class="faq-a-inner"><p>I'm male.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" style="--delay: 240ms">
+              <h3 style="margin: 0">
+                <button
+                  class="faq-q"
+                  type="button"
+                  id="faq-q5"
+                  aria-expanded="false"
+                  aria-controls="faq-a5"
+                >
+                  What's your occupation?
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+                <div class="faq-a-inner"><p>I'm a student.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" style="--delay: 300ms">
+              <h3 style="margin: 0">
+                <button
+                  class="faq-q"
+                  type="button"
+                  id="faq-q6"
+                  aria-expanded="false"
+                  aria-controls="faq-a6"
+                >
+                  Which languages do you speak?
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+                <div class="faq-a-inner">
+                  <p>English, Hindi, Punjabi and Urdu.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" style="--delay: 360ms">
+              <h3 style="margin: 0">
+                <button
+                  class="faq-q"
+                  type="button"
+                  id="faq-q7"
+                  aria-expanded="false"
+                  aria-controls="faq-a7"
+                >
+                  Are you married?
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+                <div class="faq-a-inner"><p>No — single.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           COMMUNITY
+           ==================================================== -->
+      <section class="section" id="community">
+        <div class="wrap">
+          <div class="community reveal">
+            <img
+              class="avatar-small"
+              src="assets/img/cta_img_1.png"
+              alt="Owner9953's Minecraft avatar waving"
+              width="96"
+              height="96"
+              loading="lazy"
+            />
+            <h2>Join our community for update news</h2>
+            <p>
+              Feels like home. Updates, game nights, and people who talk about
+              the same things you do.
+            </p>
             <a
+              class="btn btn-primary"
+              href="https://discord.gg/9stMPnujZq"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.3 4.5A19 19 0 0 0 15.7 3l-.3.7a17 17 0 0 0-6.8 0L8.3 3a19 19 0 0 0-4.6 1.5C1 9.3.4 14 1.3 18.5A19 19 0 0 0 7 21l.7-1.3c-.9-.3-1.8-.8-2.6-1.3l.6-.5a13.6 13.6 0 0 0 12.6 0l.6.5c-.8.5-1.7 1-2.6 1.3L17 21a19 19 0 0 0 5.7-2.5c1-5.2.1-9.9-2.4-14ZM8.4 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.2 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"
+                />
+              </svg>
+              Join the Discord
+            </a>
+            <p class="community-note">Discord invite — no account needed to look.</p>
+          </div>
+
+          <!-- Links -->
+          <div class="link-grid" style="margin-top: 18px">
+            <a
+              class="link-card reveal"
               href="https://eer.su/Owner"
               target="_blank"
               rel="noopener noreferrer"
-              class="cs-btn cs-type-1"
-              ><span>Profile</span></a
             >
-          </div>
-        </div>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span>
+                <strong>Profile</strong>
+                <small>eer.su/Owner</small>
+              </span>
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
 
-        <div
-          class="cs_hero_thumb my-12 w-[160px] sm:w-[200px] shadow-2xl shadow-black/50"
-        >
-          <img src="assets/img/hero_img_1.png" alt="Owner9953" />
-        </div>
-
-        <div class="cs_hero_circle relative w-20 text-white/30">
-          <img
-            src="assets/img/hero_circle_text.svg"
-            alt="Scroll-down cue"
-            class="absolute inset-0 w-full h-full"
-          />
-          <div
-            class="cs_hero_circle_in absolute inset-0 flex items-center justify-center"
-          >
-            <svg
-              width="22"
-              height="21"
-              viewBox="0 0 22 21"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
+            <a
+              class="link-card reveal"
+              style="--delay: 60ms"
+              href="https://youtube.com/@Owner9953"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <path
-                d="M21.9239 1.62074L21.2983 11.6107C21.293 11.728 21.2642 11.8431 21.2136 11.9493C21.163 12.0555 21.0916 12.1507 21.0036 12.2292C20.9155 12.3077 20.8126 12.368 20.7008 12.4067C20.589 12.4453 20.4706 12.4614 20.3524 12.4541C20.2343 12.4468 20.1188 12.4163 20.0127 12.3642C19.9066 12.3121 19.812 12.2396 19.7344 12.1509C19.6568 12.0622 19.5978 11.959 19.5608 11.8474C19.5239 11.7358 19.5097 11.618 19.5191 11.5009L20.0111 3.6426L1.57608 19.7965C1.39885 19.9518 1.16671 20.0309 0.930732 20.0163C0.694753 20.0018 0.474264 19.8948 0.317771 19.7189C0.161278 19.543 0.0815994 19.3127 0.0962637 19.0785C0.110928 18.8443 0.218733 18.6255 0.395965 18.4702L18.831 2.31624L10.9125 1.82783C10.7942 1.82258 10.6782 1.79401 10.5712 1.74379C10.4642 1.69357 10.3683 1.6227 10.2892 1.53532C10.2101 1.44794 10.1493 1.3458 10.1104 1.23485C10.0715 1.12391 10.0552 1.00639 10.0625 0.889137C10.0699 0.77189 10.1007 0.657267 10.1531 0.551958C10.2056 0.44665 10.2787 0.352765 10.3681 0.275779C10.4575 0.198794 10.5614 0.14025 10.6739 0.103565C10.7864 0.0668812 10.905 0.0527888 11.023 0.0621133L21.0895 0.683012C21.3255 0.697599 21.5459 0.804582 21.7023 0.980433C21.8588 1.15628 21.9385 1.3866 21.9239 1.62074Z"
-                fill="white"
-              />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <a id="scroll-down" class="sr-only"></a>
-
-    <!-- What I do — icon grid -->
-    <section class="cs_about cs_shape_wrap position-relative">
-      <div class="cs_shape cs_shape_position_1"></div>
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10 py-20">
-        <div class="text-center">
-          <p class="cs-section-subtitle mb-3">What I do</p>
-          <h2 class="cs-section-title">Sometimes, all of it.</h2>
-        </div>
-
-        <div class="cs_spacer-section"></div>
-
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div class="cs_iconbox">
-            <div class="cs_iconbox_inner flex items-start gap-4">
-              <div
-                class="cs_iconbox_icon flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/5"
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"
+                  />
+                </svg>
+              </span>
+              <span>
+                <strong>YouTube</strong>
+                <small>@Owner9953</small>
+              </span>
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
               >
-                <img src="assets/img/icons/icon_1.png" alt="Gaming" />
-              </div>
-              <div class="cs_iconbox_index self-start text-2xl">🎮</div>
-              <div class="cs_iconbox_text">
-                <h3
-                  class="cs_iconbox_title text-lg font-display font-semibold text-white"
-                >
-                  Gaming
-                </h3>
-                <p class="cs_iconbox_subtitle mt-1 text-sm text-white/70">
-                  Playing — Minecraft, Asphalt, Call of Duty, and whatever’s on
-                  next.
-                </p>
-              </div>
-            </div>
-          </div>
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
 
-          <div class="cs_iconbox">
-            <div class="cs_iconbox_inner flex items-start gap-4">
-              <div
-                class="cs_iconbox_icon flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/5"
-              >
-                <img src="assets/img/icons/icon_2.png" alt="Coding" />
-              </div>
-              <div class="cs_iconbox_index self-start text-2xl">🧑‍💻</div>
-              <div class="cs_iconbox_text">
-                <h3
-                  class="cs_iconbox_title text-lg font-display font-semibold text-white"
-                >
-                  Coding
-                </h3>
-                <p class="cs_iconbox_subtitle mt-1 text-sm text-white/70">
-                  Building websites, tinkering with code, and solving whatever
-                  breaks.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="cs_iconbox">
-            <div class="cs_iconbox_inner flex items-start gap-4">
-              <div
-                class="cs_iconbox_icon flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/5"
-              >
-                <img src="assets/img/icons/icon_3.png" alt="Content creation" />
-              </div>
-              <div class="cs_iconbox_index self-start text-2xl">🎥</div>
-              <div class="cs_iconbox_text">
-                <h3
-                  class="cs_iconbox_title text-lg font-display font-semibold text-white"
-                >
-                  Content Creation
-                </h3>
-                <p class="cs_iconbox_subtitle mt-1 text-sm text-white/70">
-                  YouTube, Discord, and wherever the audience shows up.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="cs_iconbox">
-            <div class="cs_iconbox_inner flex items-start gap-4">
-              <div
-                class="cs_iconbox_icon flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/5"
-              >
-                <img src="assets/img/icons/icon_4.png" alt="Exploration" />
-              </div>
-              <div class="cs_iconbox_index self-start text-2xl">🔍</div>
-              <div class="cs_iconbox_text">
-                <h3
-                  class="cs_iconbox_title text-lg font-display font-semibold text-white"
-                >
-                  Exploration
-                </h3>
-                <p class="cs_iconbox_subtitle mt-1 text-sm text-white/70">
-                  Assets, AI, tools — new things worth paying attention to.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="cs_history cs_shape_wrap position-relative" id="about">
-      <div class="cs_shape cs_shape_position_1"></div>
-      <div class="cs_shape cs_shape_position_2"></div>
-
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10 py-20">
-        <div class="text-center">
-          <p class="cs-section-subtitle mb-3">About</p>
-          <h2 class="cs-section-title">Who Am I?</h2>
-        </div>
-
-        <div class="cs_spacer-section"></div>
-
-        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div class="cs_hostory_thumbnail">
-            <img
-              src="assets/img/history_left_1.png"
-              alt="Owner9953"
-              class="w-full max-w-[420px] shadow-2xl shadow-black/40"
-            />
-          </div>
-          <div class="cs_history_content">
-            <h2 class="cs-section-title text-3xl md:text-4xl">
-              Hi, I am Owner AKA Owner9953!
-            </h2>
-            <p
-              class="cs_history_subtitle mt-4 text-base leading-relaxed text-white/70"
+            <a
+              class="link-card reveal"
+              style="--delay: 120ms"
+              href="https://github.com/Owner9953"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              A younger gamer and techie. I’ve managed a fair number of servers
-              — and a fair number of games along the way.
-            </p>
-            <ul class="cs_list cs_mp0 mt-8 space-y-4">
-              <li class="cs_list_item flex items-start gap-4">
-                <span
-                  class="cs_list_icon flex h-5 w-5 shrink-0 items-center justify-center"
-                >
-                  <img src="assets/img/icons/tick.svg" alt="Checkmark" />
-                </span>
-                <span class="cs_list_text text-base font-medium text-white"
-                  >Games</span
-                >
-              </li>
-              <li class="cs_list_item flex items-start gap-4">
-                <span
-                  class="cs_list_icon flex h-5 w-5 shrink-0 items-center justify-center"
-                >
-                  <img src="assets/img/icons/tick.svg" alt="Checkmark" />
-                </span>
-                <span class="cs_list_text text-base font-medium text-white"
-                  >Movies / Music</span
-                >
-              </li>
-              <li class="cs_list_item flex items-start gap-4">
-                <span
-                  class="cs_list_icon flex h-5 w-5 shrink-0 items-center justify-center"
-                >
-                  <img src="assets/img/icons/tick.svg" alt="Checkmark" />
-                </span>
-                <span class="cs_list_text text-base font-medium text-white"
-                  >Tech</span
-                >
-              </li>
-            </ul>
-            <div class="mt-8">
-              <a
-                href="https://eer.su/Owner"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cs-btn"
-                ><span>Profile</span></a
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+                  />
+                </svg>
+              </span>
+              <span>
+                <strong>GitHub</strong>
+                <small>Owner9953</small>
+              </span>
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
               >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
 
-    <!-- Gallery / collection (trimmed: fewer, better-labeled cards) -->
-    <section class="cs_shape_wrap position-relative">
-      <div class="cs_shape cs_shape_position_1"></div>
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10 py-20">
-        <div class="text-center">
-          <p class="cs-section-subtitle mb-3">Gallery</p>
-          <h2 class="cs-section-title">A few things I’ve played with.</h2>
-        </div>
-
-        <div class="cs_spacer-section"></div>
-
-        <div class="cs_slider">
-          <div
-            class="cs_slider_container"
-            data-autoplay="0"
-            data-loop="1"
-            data-speed="600"
-            data-center="1"
-            data-variable-width="0"
-            data-slides-per-view="1"
-            data-xxs-slides="1"
-            data-xs-slides="1"
-            data-sm-slides="1"
-            data-md-slides="2"
-            data-lg-slides="3"
-            data-add-slides="0"
-          >
-            <div class="cs_slider_wrapper">
-              <div class="cs_slide">
-                <div class="cs_card">
-                  <div class="cs_card_thumbnail">
-                    <img
-                      src="assets/img/collection_1.png"
-                      alt="Owner9953 — Minecraft avatar"
-                    />
-                  </div>
-                  <div class="cs_card_text px-6 pb-6 pt-5">
-                    <h3
-                      class="cs_card_title text-lg font-display font-semibold text-white"
-                    >
-                      Owner9953
-                    </h3>
-                    <p class="cs_card_subtitle mt-1 text-sm text-white/60">
-                      Minecraft avatar
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cs_slide">
-                <div class="cs_card">
-                  <div class="cs_card_thumbnail">
-                    <img
-                      src="assets/img/collection_2.png"
-                      alt="Owner9953 — Minecraft avatar"
-                    />
-                  </div>
-                  <div class="cs_card_text px-6 pb-6 pt-5">
-                    <h3
-                      class="cs_card_title text-lg font-display font-semibold text-white"
-                    >
-                      Owner9953
-                    </h3>
-                    <p class="cs_card_subtitle mt-1 text-sm text-white/60">
-                      Minecraft avatar
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cs_slide">
-                <div class="cs_card">
-                  <div class="cs_card_thumbnail">
-                    <img
-                      src="assets/img/collection_3.png"
-                      alt="Owner9953 — Minecraft avatar"
-                    />
-                  </div>
-                  <div class="cs_card_text px-6 pb-6 pt-5">
-                    <h3
-                      class="cs_card_title text-lg font-display font-semibold text-white"
-                    >
-                      Owner9953
-                    </h3>
-                    <p class="cs_card_subtitle mt-1 text-sm text-white/60">
-                      Minecraft avatar
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cs_slide">
-                <div class="cs_card">
-                  <div class="cs_card_thumbnail">
-                    <img
-                      src="assets/img/collection_4.png"
-                      alt="Owner9953 — Minecraft avatar"
-                    />
-                  </div>
-                  <div class="cs_card_text px-6 pb-6 pt-5">
-                    <h3
-                      class="cs_card_title text-lg font-display font-semibold text-white"
-                    >
-                      Owner9953
-                    </h3>
-                    <p class="cs_card_subtitle mt-1 text-sm text-white/60">
-                      Minecraft avatar — Owner9953
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cs_spacer-section-sm mt-8"></div>
-
-          <div class="cs_slider_arrows flex items-center justify-center gap-6">
-            <div
-              class="cs_left_arrow cs_slider_arrow flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 text-white/70 transition hover:border-white/30 hover:bg-white/5"
+            <a
+              class="link-card reveal"
+              style="--delay: 180ms"
+              href="https://discord.gg/9stMPnujZq"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <i class="fa-solid fa-chevron-left"></i>
-            </div>
-            <div class="cs_pagination cs_style_1"></div>
-            <div
-              class="cs_right_arrow cs_slider_arrow flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 text-white/70 transition hover:border-white/30 hover:bg-white/5"
-            >
-              <i class="fa-solid fa-chevron-right"></i>
-            </div>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20.3 4.5A19 19 0 0 0 15.7 3l-.3.7a17 17 0 0 0-6.8 0L8.3 3a19 19 0 0 0-4.6 1.5C1 9.3.4 14 1.3 18.5A19 19 0 0 0 7 21l.7-1.3c-.9-.3-1.8-.8-2.6-1.3l.6-.5a13.6 13.6 0 0 0 12.6 0l.6.5c-.8.5-1.7 1-2.6 1.3L17 21a19 19 0 0 0 5.7-2.5c1-5.2.1-9.9-2.4-14ZM8.4 15.4c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.2 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"
+                  />
+                </svg>
+              </span>
+              <span>
+                <strong>Discord</strong>
+                <small>Join the server</small>
+              </span>
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Counter -->
-    <div class="cs_counter_area bg-surface/60">
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10 py-16">
-        <div class="cs_counter_1_wrap grid grid-cols-2 gap-8 md:grid-cols-4">
-          <div class="cs_counter">
-            <div class="cs-counter-number">
-              <span data-count-to="12" class="odometer"></span>+
-            </div>
-            <p class="cs-counter-title mt-2 text-sm font-medium text-white/70">
-              Years of experience
+    <!-- ======================================================
+         FOOTER
+         ====================================================== -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#home">
+              <img src="assets/img/logo.svg" alt="" width="38" height="38" />
+              <span>
+                Owner9953
+                <small>Gamer &amp; techie</small>
+              </span>
+            </a>
+            <p>
+              Looking for the next chance to make a change — the digital way.
             </p>
           </div>
-          <div class="cs_counter">
-            <div class="cs-counter-number">
-              <span data-count-to="18" class="odometer"></span>+
-            </div>
-            <p class="cs-counter-title mt-2 text-sm font-medium text-white/70">
-              Minecraft servers managed
-            </p>
-          </div>
-          <div class="cs_counter">
-            <div class="cs-counter-number">
-              <span data-count-to="28" class="odometer"></span>+
-            </div>
-            <p class="cs-counter-title mt-2 text-sm font-medium text-white/70">
-              Discord servers managed
-            </p>
-          </div>
-          <div class="cs_counter">
-            <div class="cs-counter-number">
-              <span data-count-to="64" class="odometer"></span>+
-            </div>
-            <p class="cs-counter-title mt-2 text-sm font-medium text-white/70">
-              Happy clients
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- FAQ -->
-    <section class="cs_shape_wrap position-relative" id="faq">
-      <div class="cs_shape cs_shape_position_1"></div>
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10 py-20">
-        <div class="text-center">
-          <p class="cs-section-subtitle mb-3">FAQ</p>
-          <h2 class="cs-section-title">Questions / Answers</h2>
-        </div>
-
-        <div class="cs_spacer-section"></div>
-
-        <div class="grid gap-8 md:grid-cols-2">
-          <div class="cs_accordian">
-            <h3 class="cs_accordian-head">
-              Who are you?
-              <span class="cs_accordian-toggle"
-                ><i class="fa-solid fa-chevron-down"></i
-              ></span>
-            </h3>
-            <div class="cs_accordian-body">
-              I’m Owner, also known as Owner9953 — a gamer and techie.
-            </div>
-          </div>
-          <div class="cs_accordian">
-            <h3 class="cs_accordian-head">
-              Where are you from?
-              <span class="cs_accordian-toggle"
-                ><i class="fa-solid fa-chevron-down"></i
-              ></span>
-            </h3>
-            <div class="cs_accordian-body">I’m from Asia.</div>
-          </div>
-          <div class="cs_accordian">
-            <h3 class="cs_accordian-head">
-              How old are you?
-              <span class="cs_accordian-toggle"
-                ><i class="fa-solid fa-chevron-down"></i
-              ></span>
-            </h3>
-            <div class="cs_accordian-body">I’m 18+ years old.</div>
-          </div>
-          <div class="cs_accordian">
-            <h3 class="cs_accordian-head">
-              What’s your gender?
-              <span class="cs_accordian-toggle"
-                ><i class="fa-solid fa-chevron-down"></i
-              ></span>
-            </h3>
-            <div class="cs_accordian-body">I’m male.</div>
-          </div>
-          <div class="cs_accordian">
-            <h3 class="cs_accordian-head">
-              What’s your occupation?
-              <span class="cs_accordian-toggle"
-                ><i class="fa-solid fa-chevron-down"></i
-              ></span>
-            </h3>
-            <div class="cs_accordian-body">I’m a student.</div>
-          </div>
-          <div class="cs_accordian">
-            <h3 class="cs_accordian-head">
-              How many languages do you speak?
-              <span class="cs_accordian-toggle"
-                ><i class="fa-solid fa-chevron-down"></i
-              ></span>
-            </h3>
-            <div class="cs_accordian-body">
-              English, Hindi, Punjabi, and Urdu.
-            </div>
-          </div>
-          <div class="cs_accordian">
-            <h3 class="cs_accordian-head">
-              Are you married?
-              <span class="cs_accordian-toggle"
-                ><i class="fa-solid fa-chevron-down"></i
-              ></span>
-            </h3>
-            <div class="cs_accordian-body">No — I’m single.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="cs_footer cs_shape_wrap" data-src="assets/img/footer_bg.png">
-      <div class="cs_shape cs_shape_position_1"></div>
-      <div class="mx-auto max-w-6xl px-5 sm:px-7 lg:px-10 pb-16 pt-20">
-        <div class="cs_cta flex flex-col items-center gap-4 text-center">
-          <img
-            src="assets/img/cta_img_1.png"
-            alt="Join the Discord community"
-            class="h-[120px] w-auto"
-          />
-          <div>
-            <h2
-              class="cs-cta-title text-2xl md:text-3xl font-display font-semibold text-white/95"
-            >
-              Join our community for update news
-            </h2>
-            <p class="cs_cta_subtitle mt-2 text-white/60">Feels like home.</p>
-          </div>
-          <a
-            href="https://discord.gg/9stMPnujZq"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cs-btn"
-            ><span>Join Now</span></a
-          >
-        </div>
-
-        <div class="cs_footer_row mt-16 grid grid-cols-2 gap-8 md:grid-cols-4">
-          <div class="cs_footer_col">
-            <div class="cs_footer_widget">
-              <div class="cs_text_widget space-y-4">
-                <img
-                  src="assets/img/logo.svg"
-                  alt="Owner9953 Logo"
-                  class="h-8 w-auto"
-                />
-                <p class="text-sm leading-relaxed text-white/60">
-                  Looking for the next chance to make a change — the digital
-                  way.
-                </p>
-                <div
-                  class="cs_social_btns flex items-center gap-4 text-white/60"
-                >
-                  <a
-                    href="#"
-                    class="cs_center text-lg transition hover:text-white"
-                    aria-label="Facebook"
-                    ><i class="fa-brands fa-facebook-f"></i
-                  ></a>
-                  <a
-                    href="#"
-                    class="cs_center text-lg transition hover:text-white"
-                    aria-label="Instagram"
-                    ><i class="fa-brands fa-instagram"></i
-                  ></a>
-                  <a
-                    href="#"
-                    class="cs_center text-lg transition hover:text-white"
-                    aria-label="Telegram"
-                    ><i class="fa-brands fa-telegram"></i
-                  ></a>
-                  <a
-                    href="#"
-                    class="cs_center text-lg transition hover:text-white"
-                    aria-label="LinkedIn"
-                    ><i class="fa-brands fa-linkedin-in"></i
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cs_footer_col">
-            <div class="cs_footer_widget">
-              <h2
-                class="cs_footer_widget_title text-sm font-semibold uppercase tracking-widest text-white/50"
-              >
-                My Account
-              </h2>
-              <ul class="cs_footer_menu mt-4 space-y-3 text-sm text-white/70">
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h3>Accounts</h3>
+              <ul>
                 <li>
-                  <a
-                    href="https://eer.su/Owner"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-white transition"
-                    >Profile</a
-                  >
+                  <a href="https://eer.su/Owner" target="_blank" rel="noopener noreferrer">Profile</a>
                 </li>
                 <li>
-                  <a
-                    href="https://youtube.com/@Owner9953"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-white transition"
-                    >YouTube</a
-                  >
+                  <a href="https://youtube.com/@Owner9953" target="_blank" rel="noopener noreferrer">YouTube</a>
                 </li>
                 <li>
-                  <a
-                    href="https://github.com/Owner9953"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-white transition"
-                    >GitHub</a
-                  >
+                  <a href="https://github.com/Owner9953" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </li>
+                <li>
+                  <a href="https://discord.gg/9stMPnujZq" target="_blank" rel="noopener noreferrer">Discord</a>
                 </li>
               </ul>
             </div>
-          </div>
 
-          <div class="cs_footer_col">
-            <div class="cs_footer_widget">
-              <h2
-                class="cs_footer_widget_title text-sm font-semibold uppercase tracking-widest text-white/50"
-              >
-                Connect
-              </h2>
-              <ul class="cs_footer_menu mt-4 space-y-3 text-sm text-white/70">
-                <li>
-                  <a
-                    href="https://discord.gg/9stMPnujZq"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-white transition"
-                    >Discord Server</a
-                  >
-                </li>
+            <div class="footer-col">
+              <h3>This page</h3>
+              <ul>
+                <li><a href="#work">What I do</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#faq">FAQ</a></li>
               </ul>
             </div>
-          </div>
 
-          <div class="cs_footer_col">
-            <div class="cs_footer_widget">
-              <h2
-                class="cs_footer_widget_title text-sm font-semibold uppercase tracking-widest text-white/50"
-              >
-                Projects
-              </h2>
-              <ul class="cs_footer_menu mt-4 space-y-3 text-sm text-white/60">
-                <li>More coming soon.</li>
+            <div class="footer-col">
+              <h3>Legal</h3>
+              <ul>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="terms.html">Terms</a></li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div class="cs_footer-bottom mt-12 border-t border-white/10 pt-6">
-          <p class="mb-0 text-xs text-white/50">
-            Copyright 2024 © Owner9953. All rights reserved.
-          </p>
-          <ul
-            class="cs_footer_menu ml-6 flex items-center gap-4 text-xs text-white/50"
-          >
-            <li>
-              <a
-                href="https://eer.su/Owner"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:text-white transition"
-                >Privacy &amp; Policy</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://eer.su/Owner"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:text-white transition"
-                >Terms &amp; Conditions</a
-              >
-            </li>
+        <div class="footer-bottom">
+          <p>© <span id="year">2026</span> Owner9953. All rights reserved.</p>
+          <ul>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="#home">Back to top</a></li>
           </ul>
         </div>
       </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="assets/js/site.js" defer></script>
   </body>
 </html>
