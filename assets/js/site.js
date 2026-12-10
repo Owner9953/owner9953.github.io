@@ -498,6 +498,117 @@
   });
 
   /* --------------------------------------------------------
+     Gallery lightbox (native dialog, no dependencies)
+     -------------------------------------------------------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightbox-img");
+  var lightboxCaption = document.getElementById("lightbox-caption");
+  var lightboxCount = document.getElementById("lightbox-count");
+  var shotButtons = Array.prototype.slice.call(
+    document.querySelectorAll(".shot-open")
+  );
+  var currentShot = 0;
+  var lastShotButton = null;
+
+  function shotData(index) {
+    var button = shotButtons[index];
+    var card = button.closest(".shot");
+    var img = card.querySelector(".shot-media img");
+    var title = card.querySelector(".shot-body h3");
+    var sub = card.querySelector(".shot-body p");
+    var caption = title ? title.textContent.trim() : "";
+    if (sub) caption += " — " + sub.textContent.trim();
+    return { img: img, caption: caption };
+  }
+
+  function renderShot(index) {
+    var data = shotData(index);
+    lightboxImg.src = data.img.currentSrc || data.img.src;
+    lightboxImg.alt = data.img.alt;
+    lightboxCaption.textContent = data.caption;
+    lightboxCount.textContent =
+      String(index + 1) + " / " + String(shotButtons.length);
+  }
+
+  function openShot(index, trigger) {
+    if (!lightbox || !shotButtons.length) return;
+    currentShot = (index + shotButtons.length) % shotButtons.length;
+    lastShotButton = trigger || shotButtons[currentShot];
+    renderShot(currentShot);
+
+    if (typeof lightbox.showModal === "function") {
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      lightbox.setAttribute("open", "");
+    }
+
+    document.body.classList.add("lightbox-open");
+    var closeBtn = lightbox.querySelector(".lightbox-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeShot() {
+    if (!lightbox) return;
+    if (typeof lightbox.close === "function" && lightbox.open) {
+      lightbox.close();
+    } else {
+      lightbox.removeAttribute("open");
+    }
+    document.body.classList.remove("lightbox-open");
+    if (lastShotButton) lastShotButton.focus();
+  }
+
+  function stepShot(direction) {
+    if (!lightbox || !lightbox.open || !shotButtons.length) return;
+    currentShot =
+      (currentShot + direction + shotButtons.length) % shotButtons.length;
+    renderShot(currentShot);
+  }
+
+  if (lightbox) {
+    var lightboxClose = lightbox.querySelector(".lightbox-close");
+    var lightboxPrev = lightbox.querySelector(".lightbox-prev");
+    var lightboxNext = lightbox.querySelector(".lightbox-next");
+
+    if (lightboxClose) lightboxClose.addEventListener("click", closeShot);
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener("click", function () {
+        stepShot(-1);
+      });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener("click", function () {
+        stepShot(1);
+      });
+    }
+
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeShot();
+    });
+
+    lightbox.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepShot(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepShot(1);
+      }
+    });
+
+    lightbox.addEventListener("close", function () {
+      document.body.classList.remove("lightbox-open");
+      if (lastShotButton) lastShotButton.focus();
+    });
+  }
+
+  shotButtons.forEach(function (button, index) {
+    button.addEventListener("click", function () {
+      openShot(index, button);
+    });
+  });
+
+  /* --------------------------------------------------------
      Footer year
      -------------------------------------------------------- */
   var yearEl = document.getElementById("year");

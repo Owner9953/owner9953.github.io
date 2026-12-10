@@ -1024,6 +1024,176 @@ p {
   color: var(--text-strong);
 }
 
+.shot-open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.shot-open:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -5px;
+}
+
+/* Lightbox ------------------------------------------------ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-strong);
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: rgba(3, 3, 8, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.lightbox-shell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(18px, 4vw, 52px);
+  pointer-events: none;
+}
+
+.lightbox-figure,
+.lightbox-close,
+.lightbox-nav {
+  pointer-events: auto;
+}
+
+.lightbox-figure {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  max-width: min(92vw, 1100px);
+  max-height: 90vh;
+  margin: 0;
+}
+
+.lightbox-figure img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55));
+}
+
+.lightbox-figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.lightbox-count {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--surface-rgb), 0.2);
+  background: rgba(var(--bg-rgb), 0.72);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  border-color: var(--line-strong);
+  background: rgba(var(--surface-rgb), 0.1);
+}
+
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.lightbox-close {
+  top: clamp(14px, 3vw, 28px);
+  right: clamp(14px, 3vw, 28px);
+  font-size: 1.9rem;
+}
+
+.lightbox-prev {
+  top: 50%;
+  left: clamp(10px, 2vw, 24px);
+  transform: translateY(-50%);
+}
+
+.lightbox-next {
+  top: 50%;
+  right: clamp(10px, 2vw, 24px);
+  transform: translateY(-50%);
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .lightbox-figure img {
+    max-height: 68vh;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .lightbox-prev {
+    left: 16px;
+  }
+
+  .lightbox-next {
+    right: 16px;
+  }
+
+  .lightbox-figure figcaption {
+    margin-bottom: 50px;
+  }
+}
+
 @media (min-width: 640px) {
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
