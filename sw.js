@@ -1,5 +1,5 @@
 /* Simple offline support for Owner9953 portfolio */
-var CACHE = "owner9953-v1";
+var CACHE = "owner9953-v2";
 var CORE = [
   "/",
   "/index.html",
