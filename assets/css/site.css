@@ -1438,6 +1438,100 @@ p {
   }
 }
 
+/* Theme toggle -------------------------------------------- */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 13px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+/* Light theme --------------------------------------------- */
+html[data-theme="light"] {
+  --bg: #f5f6fb;
+  --bg-soft: #eceef7;
+  --panel: rgba(0, 0, 0, 0.04);
+  --panel-strong: rgba(0, 0, 0, 0.07);
+  --line: rgba(0, 0, 0, 0.1);
+  --line-strong: rgba(0, 0, 0, 0.2);
+  --text: #1a1b26;
+  --muted: #4b4d63;
+  --violet: #6d28d9;
+  --cyan: #0891b2;
+  --accent: var(--violet);
+  --grad: linear-gradient(120deg, #7c3aed 0%, #6d28d9 38%, #0891b2 100%);
+  --grad-soft: linear-gradient(
+    120deg,
+    rgba(109, 40, 217, 0.12),
+    rgba(8, 145, 178, 0.1)
+  );
+}
+
+html[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4 {
+  color: #1a1b26;
+}
+
+html[data-theme="light"] .btn-primary {
+  color: #fff;
+}
+
+html[data-theme="light"] .site-header {
+  background: rgba(245, 246, 251, 0.78);
+}
+
+html[data-theme="light"] .site-header.is-scrolled {
+  background: rgba(245, 246, 251, 0.94);
+}
+
+html[data-theme="light"] .btn-ghost {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="light"] .community {
+  background: radial-gradient(
+      110% 130% at 12% 0%,
+      rgba(109, 40, 217, 0.18),
+      transparent 58%
+    ),
+    radial-gradient(
+      100% 120% at 92% 100%,
+      rgba(8, 145, 178, 0.16),
+      transparent 60%
+    ),
+    #eceef7;
+}
+
 /* Reduced motion ------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -10,6 +10,32 @@
   ).matches;
 
   /* --------------------------------------------------------
+     Theme toggle (dark / light)
+     -------------------------------------------------------- */
+  var themeToggle = document.querySelector("[data-theme-toggle]");
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "light" ? "Switch to dark theme" : "Switch to light theme"
+      );
+    }
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-theme");
+      var next = current === "light" ? "dark" : "light";
+      applyTheme(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+    });
+  }
+
+  /* --------------------------------------------------------
      Mobile menu
      -------------------------------------------------------- */
   var menuToggle = document.querySelector(".menu-toggle");
