@@ -559,7 +559,7 @@ p {
 .hero-visual {
   position: relative;
   justify-self: center;
-  width: min(100%, 420px);
+  width: min(100%, 390px);
 }
 
 .visual-glow {
@@ -579,7 +579,7 @@ p {
   border: 1px solid rgba(var(--surface-rgb), 0.14);
   background: transparent;
   box-shadow: none;
-  padding: 14px;
+  padding: 26px;
 }
 
 
@@ -620,13 +620,13 @@ p {
 }
 
 .avatar-chip.one {
-  top: 16px;
-  left: -14px;
+  top: -14px;
+  left: 20px;
 }
 
 .avatar-chip.two {
-  bottom: 22px;
-  right: -12px;
+  bottom: -14px;
+  right: 20px;
 }
 
 .avatar-chip .mini {
@@ -1343,7 +1343,7 @@ body.lightbox-open {
 }
 
 .community .avatar-small {
-  width: 180px;
+  width: 240px;
   height: auto;
   margin: 0 auto 22px;
   border-radius: 28px;
