@@ -106,7 +106,7 @@ p {
   padding: 12px 18px;
   border-radius: 12px;
   background: var(--text);
-  color: #06060b;
+  color: var(--bg);
   font-weight: 600;
   transition: top 0.2s var(--ease);
 }
@@ -1536,6 +1536,74 @@ html[data-theme="light"] .community {
       transparent 60%
     ),
     #eceef7;
+}
+
+/* Light theme: surfaces and low-contrast text -------------- */
+html[data-theme="light"] .avatar-chip {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1a1b26;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="light"] .nav-links {
+  background: rgba(255, 255, 255, 0.97);
+}
+
+html[data-theme="light"] .card-index,
+html[data-theme="light"] .gallery-note,
+html[data-theme="light"] .community-note,
+html[data-theme="light"] .link-card .arrow,
+html[data-theme="light"] .footer-col h3,
+html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] .shot-tag {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .hero-badge {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="light"] .btn-ghost {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Light theme: fixed light-on-dark text colors ------------- */
+html[data-theme="light"] .hero-tagline {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .card-tags span {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .card-icon {
+  color: var(--violet);
+}
+
+html[data-theme="light"] .fact-list li {
+  color: var(--text);
+}
+
+html[data-theme="light"] .fact-list .tick {
+  color: var(--cyan);
+}
+
+html[data-theme="light"] .shot-body h3 {
+  color: var(--text-strong);
+}
+
+html[data-theme="light"] .community p {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .link-card strong {
+  color: var(--text-strong);
+}
+
+html[data-theme="light"] .link-card .icon {
+  color: var(--violet);
 }
 
 /* Reduced motion ------------------------------------------- */
